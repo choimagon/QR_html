@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>4 Wheel Steering Trailer</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <canvas id="scene3d" aria-label="3D trailer view"></canvas>
+      <div class="force-labels" aria-hidden="true">
+        <div id="cableForceLabel" class="force-label force-label--cable">Fc = 0.0</div>
+        <div id="trailerForceLabel" class="force-label force-label--trailer">Ft = 0.0</div>
+        <div id="quadrupedDirectionLabel" class="force-label force-label--quadruped">Dq</div>
+        <div id="trailerDirectionLabel" class="force-label force-label--direction">Dt</div>
+      </div>
+
+      <section class="hud" aria-label="Trailer control panel">
+        <div class="hud__group">
+          <div class="metric">
+            <span>속도</span>
+            <strong id="speedValue">0.00 m/s</strong>
+          </div>
+          <div class="metric">
+            <span>조향</span>
+            <strong id="steerValue">0 deg</strong>
+          </div>
+          <div class="metric">
+            <span>장력</span>
+            <strong id="driveValue">0%</strong>
+          </div>
+        </div>
+
+        <div class="top-panel">
+          <div class="top-panel__bar">
+            <span>TOP VIEW</span>
+            <button id="resetButton" type="button" aria-label="Reset trailer">Reset</button>
+          </div>
+          <canvas id="topView" aria-label="Top view steering controller"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
